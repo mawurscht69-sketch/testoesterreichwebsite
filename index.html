@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Österreich – Ein Portrait</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --red: #C8102E;
+      --white: #F9F4EC;
+      --gold: #B8973A;
+      --dark: #1A1208;
+      --mid: #4A3F2F;
+      --light-gold: #E8D9A0;
+    }
+
+    body {
+      background-color: var(--white);
+      color: var(--dark);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 18px;
+      line-height: 1.8;
+      overflow-x: hidden;
+    }
+
+    /* ── HERO ── */
+    header {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(160deg, #1A1208 0%, #2E1F0A 50%, #4A3010 100%);
+      overflow: hidden;
+      padding: 4rem 2rem;
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 40% at 50% 60%, rgba(184,151,58,0.18) 0%, transparent 70%),
+        radial-gradient(ellipse 80% 30% at 20% 90%, rgba(200,16,46,0.12) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .flag-stripe {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      display: flex;
+      height: 6px;
+    }
+    .flag-stripe span:nth-child(1) { flex: 1; background: var(--red); }
+    .flag-stripe span:nth-child(2) { flex: 1; background: var(--white); }
+    .flag-stripe span:nth-child(3) { flex: 1; background: var(--red); }
+
+    .hero-eyebrow {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.45em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+      animation: fadeUp 1s ease both;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(3.5rem, 9vw, 7.5rem);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.05;
+      text-align: center;
+      letter-spacing: -0.01em;
+      animation: fadeUp 1s 0.15s ease both;
+    }
+
+    h1 em {
+      display: block;
+      font-style: italic;
+      color: var(--light-gold);
+      font-size: 0.55em;
+      letter-spacing: 0.08em;
+    }
+
+    .hero-divider {
+      width: 80px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 2.5rem auto;
+      animation: fadeUp 1s 0.3s ease both;
+    }
+
+    .hero-intro {
+      max-width: 640px;
+      text-align: center;
+      color: rgba(249,244,236,0.75);
+      font-size: 1.2rem;
+      font-weight: 300;
+      animation: fadeUp 1s 0.45s ease both;
+    }
+
+    /* ── MAIN CONTENT ── */
+    main {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 5rem 2rem 6rem;
+    }
+
+    .intro-block {
+      border-left: 3px solid var(--gold);
+      padding-left: 2rem;
+      margin-bottom: 4rem;
+    }
+
+    .intro-block p {
+      font-size: 1.25rem;
+      font-weight: 400;
+      color: var(--mid);
+      line-height: 1.9;
+    }
+
+    /* ── CITY CARDS ── */
+    .section-label {
+      font-size: 0.78rem;
+      letter-spacing: 0.5em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+
+    h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 2.6rem;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 2.5rem;
+      line-height: 1.2;
+    }
+
+    .city-grid {
+      display: grid;
+      gap: 2.5rem;
+      margin-bottom: 5rem;
+    }
+
+    .city-card {
+      display: grid;
+      grid-template-columns: 4px 1fr;
+      gap: 0 2rem;
+      align-items: start;
+      padding: 1.5rem 0;
+      border-bottom: 1px solid rgba(184,151,58,0.2);
+      transition: all 0.3s ease;
+    }
+
+    .city-card:hover {
+      transform: translateX(6px);
+    }
+
+    .city-card-bar {
+      width: 4px;
+      align-self: stretch;
+      background: linear-gradient(180deg, var(--red), var(--gold));
+      border-radius: 2px;
+      min-height: 100%;
+    }
+
+    .city-card-content {}
+
+    .city-number {
+      font-size: 0.7rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.3rem;
+    }
+
+    .city-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 0.2rem;
+    }
+
+    .city-subtitle {
+      font-size: 0.9rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+
+    .city-facts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .fact-item {
+      font-size: 0.8rem;
+      background: rgba(200,16,46,0.07);
+      border: 1px solid rgba(200,16,46,0.2);
+      color: var(--mid);
+      padding: 0.2rem 0.65rem;
+      border-radius: 2px;
+      letter-spacing: 0.03em;
+    }
+
+    .city-text {
+      color: var(--mid);
+      font-size: 1.05rem;
+      line-height: 1.85;
+    }
+
+    .sight-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+
+    .sight-tag {
+      background: rgba(184,151,58,0.1);
+      border: 1px solid rgba(184,151,58,0.35);
+      color: var(--mid);
+      font-size: 0.82rem;
+      padding: 0.25rem 0.75rem;
+      border-radius: 2px;
+      letter-spacing: 0.05em;
+      text-decoration: none;
+      display: inline-block;
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
+    }
+    a.sight-tag:hover {
+      background: rgba(184,151,58,0.25);
+      border-color: var(--gold);
+      color: var(--dark);
+    }
+
+    /* ── CLOSING ── */
+    .closing {
+      text-align: center;
+      padding: 4rem 2rem;
+      background: linear-gradient(160deg, var(--dark) 0%, #2E1F0A 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .closing::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 70% 60% at 50% 50%, rgba(184,151,58,0.12) 0%, transparent 70%);
+    }
+
+    .closing h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      color: var(--white);
+      margin-bottom: 1.5rem;
+      position: relative;
+    }
+
+    .closing p {
+      max-width: 600px;
+      margin: 0 auto;
+      color: rgba(249,244,236,0.7);
+      font-size: 1.15rem;
+      font-weight: 300;
+      line-height: 1.9;
+      position: relative;
+    }
+
+    .closing-eagle {
+      font-size: 3rem;
+      margin-bottom: 1.5rem;
+      position: relative;
+      display: block;
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 600px) {
+      .city-card { grid-template-columns: 3px 1fr; gap: 0 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="flag-stripe"><span></span><span></span><span></span></div>
+    <p class="hero-eyebrow">Ein literarisches Portrait</p>
+    <h1>Österreich<em>Herz Europas</em></h1>
+    <div class="hero-divider"></div>
+    <p class="hero-intro">Zwischen Alpen und Donau, zwischen Kaiserpracht und modernem Geist — ein Land, das Geschichte atmet.</p>
+  </header>
+
+  <main>
+
+    <div class="intro-block">
+      <p>Österreich ist ein kleines Land mit einem außergewöhnlich großen Erbe. Einst Kern des habsburgischen Weltreichs, heute eine der wohlhabendsten Demokratien Europas — das Land zwischen Bodensee und Neusiedler See vereint alpine Naturgewalt mit urbaner Eleganz, barocke Pracht mit lebendiger Gegenwartskultur. Neun Bundesländer, jedes mit seiner eigenen Hauptstadt und unverwechselbaren Seele, ergeben gemeinsam ein Mosaik von bemerkenswerter Vielfalt.</p>
+    </div>
+
+    <p class="section-label">Die Bundesländer &amp; ihre Hauptstädte</p>
+    <h2>Neun Städte,<br/>neun Welten</h2>
+
+    <div class="city-grid">
+
+      <div class="city-card">
+        <div class="city-card-bar"></div>
+        <div class="city-card-content">
+          <p class="city-number">01 / Bundeshauptstadt</p>
+          <p class="city-name">Wien</p>
+          <p class="city-subtitle">Die Kaiserstadt an der Donau</p>
+          <div class="city-facts">
+            <span class="fact-item">🏙️ ~2,0 Mio. Einwohner</span>
+            <span class="fact-item">📐 414 km²</span>
+            <span class="fact-item">🎓 Gegründet ~15 v. Chr.</span>
+            <span class="fact-item">🌍 UNESCO-Welterbe</span>
+          </div>
+          <p class="city-text">Wien ist eine Stadt, die man nicht einfach besucht — man wird von ihr erfasst. Als ehemalige Hauptstadt des Habsburgerreiches, das sich einst von Spanien bis Ungarn erstreckte, trägt Wien seine imperiale Vergangenheit mit selbstverständlicher Eleganz. Jahrhundertelang war Wien das kulturelle und politische Gravitationszentrum Mitteleuropas — Haydn, Mozart, Beethoven, Brahms und Mahler wirkten hier, Sigmund Freud entwickelte die Psychoanalyse in Wiener Büros, und die Wiener Secession revolutionierte die Kunstwelt um 1900.</p>
+          <p class="city-text" style="margin-top:0.8rem;">Die prächtige Ringstraße, auf Befehl Kaiser Franz Josephs I. im 19. Jahrhundert angelegt, ist ein offenes Freilichtmuseum der Architektur: Oper, Burgtheater, Kunsthistorisches und Naturhistorisches Museum reihen sich wie Perlen auf einer Schnur. Das Wiener Kaffeehaus ist UNESCO-immaterielles Kulturerbe — hier sitzt man stundenlang über einer Melange, liest Zeitung und beobachtet das Leben. Heute zählt Wien regelmäßig zu den lebenswertesten Städten der Welt und beherbergt zahlreiche internationale Organisationen, darunter die UNO, die OPEC und die OSZE.</p>
+          <div class="sight-list">
+            <a class="sight-tag" href="https://de.wikipedia.org/wiki/Stephansdom_(Wien)" target="_blank" rel="noopener">Stephansdom</a>
+            <a class="sight-tag" href="https://de.wikipedia.org/wiki/Hofburg" target="_blank" rel="noopener">Hofburg</a>
+            <a class="sight-tag" href="https://de.wikipedia.org/wiki/Schloss_Sch%C3%B6nbrunn" target="_blank" rel="noopener">Schönbrunn</a>
+            <a class="sight-tag" href="https://de.wikipedia.org/wiki/Kunsthistorisches_Museum_Wien" target="_blank" rel="noopener">Kunsthistorisches Museum</a>
+            <a class="sight-tag" href="https://de.wikipedia.org/wiki/Wiener_Staatsoper" target="_blank" rel="noopener">Wiener Staatsoper</a>
+            <a class="sight-tag" href="https://de.wikipedia.org/wiki/Schloss_Belvedere" target="_blank" rel="noopener">Belvedere</a>
+            <a class="sight-tag" href="https://de.wikipedia.org/wiki/Wiener_Riesenrad" target="_blank" rel="noopener">Prater &amp; Riesenrad</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="city-card">
+        <div class="city-card-bar"></div>
+        <div class="city-card-content">
+          <p class="city-number">02 / Steiermark</p>
+          <p class="city-name">Graz</p>
+          <p class="city-subtitle">Die Genusshauptstadt</p>
+          <div class="city-facts">
+            <span class="fact-item">🏙️ ~300.000 Einwohner</span>
+            <span class="fact-item">📐 127 km²</span>
+            <span class="fact-item">🎓 Ersterwähnung 1128</span>
+            <span class="fact-item">🌍 UNESCO-Welterbe</span>
+          </div>
+          <p class="city-text">Graz — die zweitgrößte Stadt Österreichs — verblüfft mit ihrer einzigartigen Mischung aus mittelalterlichem Erbe und avantgardistischer Architektur. Die historische Altstadt gehört seit 1999 zum UNESCO-Weltkulturerbe und zählt zu den am besten erhaltenen Stadtkernen Mitteleuropas. Das futuristische Kunsthaus Graz, entworfen von Peter Cook und Colin Fournier, thront als „freundliches Alien" im Stadtbild — ein bewusstes Spannungsfeld zur barocken Umgebung.</p>
+          <p class="city-text" style="margin-top:0.8rem;">Die Stadt an der Mur ist zugleich Universitätsstadt mit über 60.000 Studierenden und kulinarisches Mekka: Die Steiermark gilt als Genussland par excellence, bekannt für ihren Kürbiskernöl, steirischen Wein und die lebendige Gastszene rund um den Kaiser-Josef-Platz. Der Schlossberg, ein 473 Meter hoher Felsrücken mitten in der Stadt, bietet einen atemberaubenden Panoramablick und ist mit dem historischen Uhrturm das unverwechselbare Symbol von Graz.</p>
+          <div class="sight-list">
+            <a class="sight-tag" href="https://de.wikipedia.org/wiki/Schlossberg_(Graz)" target="_blank" rel="noopener">Schlossberg</a>
+            <a class="sight-tag" href="https://de.wikipedia.org/wiki/Kunsthaus_Graz" target="_blank" rel="noopener">Kunsthaus Graz</a>
+            <a class="sight-tag" href="https://de.wikipedia.org/wiki/Altstadt_(Graz)" target="_blank" rel="noopener">Altstadt (UNESCO)</a>
+            <a class="sight-tag" href="https://de.wikipedia.org/wiki/Uhrturm_(Graz)" target="_blank" rel="noopener">Uhrturm</a>
+            <a class="sight-tag" href="https://de.wikipedia.org/wiki/Landeszeughaus_Graz" target="_blank" rel="noopener">Landeszeughaus</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="city-card">
+        <div class="city-card-bar"></div>
+        <div class="city-card-content">
+          <p class="city-number">03 / Salzburg</p>
+          <p class="city-name">Salzburg</p>
+          <p class="city-subtitle">Die Mozartstadt</p>
+          <div class="city-facts">
+            <span class="fact-item">🏙️ ~155.000 Einwohner</span>
+            <span class="fact-item">📐 66 km²</span>
+            <span class="fact-item">🎓 Gründung 696 n. Chr.</span>
+            <span class="fact-item">🎵 Geburtsort Mozarts</span>
+          </div>
+          <p class="city-text">Salzburg ist eine Kulisse, die zu schön wirkt, um wahr zu sein. Eingebettet zwischen dem Festungsberg und den nördlichen Kalkalpen, beherbergt die Stadt Mozarts Geburtshaus, eine der prächtigsten barocken Altstädte nördlich der Alpen und die weltberühmten Festspiele. Wolfgang Amadeus Mozart wurde hier 1756 geboren — sein Erbe prägt die Stadt bis heute so tief, dass man mitunter scherzt, Salzburg sei das größte Mozart-Museum der Welt.</p>
+          <p class="city-text" style="margin-top:0.8rem;">Die Altstadt, 1997 zum UNESCO-Weltkulturerbe erklärt, wurde maßgeblich von Fürsterzbischof Wolf Dietrich von Raitenau im 17. Jahrhundert umgestaltet. Die Getreidegasse mit ihren kunstvollen Zunftschildern ist eine der meistfotografierten Straßen Österreichs. Jedes Jahr im Sommer verwandeln die Salzburger Festspiele die Stadt in den Nabel der Opern- und Theaterwelt. Film-Fans zieht es zudem auf die Spuren von „The Sound of Music", der hier gedreht wurde.</p>
+          <div class="sight-list">
+            <a class="sight-tag" href="https://de.wikipedia.org/wiki/Festung_Hohensalzburg" target="_blank" rel="noopener">Festung Hohensalzburg</a>
+            <a class="sight-tag" href="https://de.wikipedia.org/wiki/Mozarts_Geburtshaus" target="_blank" rel="noopener">Mozarts Geburtshaus</a>
+            <a class="sight-tag" href="https://de.wikipedia.org/wiki/Mirabellgarten" target="_blank" rel="noopener">Mirabell-Garten</a>
+            <a class="sight-tag" href="https://de.wikipedia.org/wiki/Dom_zu_Salzburg" target="_blank" rel="noopener">Dom zu Salzburg</a>
+            <a class="sight-tag" href="https://de.wikipedia.org/wiki/Schloss_Hellbrunn" target="_blank" rel="noopener">Hellbrunn</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="city-card">
+        <div class="city-card-bar"></div>
+        <div class="city-card-content">
+          <p class="city-number">04 / Tirol</p>
+          <p class="city-name">Innsbruck</p>
+          <p class="city-subtitle">Die Olympiastadt in den Alpen</p>
+          <div class="city-facts">
+            <span class="fact-item">🏙️ ~130.000 Einwohner</span>
+            <span class="fact-item">📐 105 km²</span>
+            <span class="fact-item">🎓 Stadtrecht seit 1239</span>
+            <span class="fact-item">🏅 Olympia 1964 &amp; 1976</span>
+          </div>
+          <p class="city-text">Kaum eine europäische Hauptstadt hat eine dramatischere Kulisse: Innsbruck liegt buchstäblich im Schatten der Alpen. Die Nordkette, deren höchste Spitze auf 2.334 Meter ragt, erhebt sich unmittelbar hinter den Dächern der Altstadt. Als zweifache Olympia-Gastgeberin (1964 und 1976) und Kaiserresidenz der Habsburger vereint Innsbruck alpines Abenteuer mit kaiserlicher Geschichte auf einzigartige Weise.</p>
+          <p class="city-text" style="margin-top:0.8rem;">Das Goldene Dachl, erbaut um 1500 von Kaiser Maximilian I., ist das bekannteste Symbol der Stadt — sein Dach aus 2.657 vergoldeten Kupferschindeln leuchtet schon von weitem. Die Hofburg, mehrfach umgebaut seit dem 15. Jahrhundert, zeugt von der langen Habsburger Präsenz in Tirol. Eine Besonderheit Innsbrucks: Mit der Nordkettenbahn, entworfen von Zaha Hadid, gelangt man in nur 20 Minuten vom Stadtzentrum auf über 2.000 Meter Höhe — Schigebiet und Wanderparadies inklusive.</p>
+          <div class="sight-list">
+            <a class="sight-tag" href="https://de.wikipedia.org/wiki/Goldenes_Dachl" target="_blank" rel="noopener">Goldenes Dachl</a>
+            <a class="sight-tag" href="https://de.wikipedia.org/wiki/Hofburg_Innsbruck" target="_blank" rel="noopener">Hofburg Innsbruck</a>
+            <a class="sight-tag" href="https://de.wikipedia.org/wiki/Nordkette" target="_blank" rel="noopener">Nordkette</a>
+            <a class="sight-tag" href="https://de.wikipedia.org/wiki/Triumphpforte_(Innsbruck)" target="_blank" rel="noopener">Triumphpforte</a>
+            <a class="sight-tag" href="https://de.wikipedia.org/wiki/Bergisel-Stadion" target="_blank" rel="noopener">Bergisel-Schanze</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="city-card">
+        <div class="city-card-bar"></div>
+        <div class="city-card-content">
+          <p class="city-number">05 / Kärnten</p>
+          <p class="city-name">Klagenfurt</p>
+          <p class="city-subtitle">Tor zum Wörthersee</p>
+          <div class="city-facts">
+            <span class="fact-item">🏙️ ~103.000 Einwohner</span>
+            <span class="fact-item">📐 120 km²</span>
+            <span class="fact-item">🎓 Stadtrecht seit 1252</span>
+            <span class="fact-item">🏖️ Wärmstes Bundesland</span>
+          </div>
+          <p class="city-text">Klagenfurt, die südlichste Landeshauptstadt Österreichs, liegt eingebettet zwischen dem azurblauen Wörthersee und den sanften Karawanken-Voralpen. Mit seinem mediterranen Flair und den warmen Sommern ist Kärnten das sonnigste Bundesland Österreichs — und Klagenfurt profitiert davon in vollen Zügen. Die Renaissance-Altstadt, geprägt durch ein regelmäßiges Schachbrettmuster, wurde im 16. Jahrhundert nach einem Stadtbrand neu geplant.</p>
+          <p class="city-text" style="margin-top:0.8rem;">Das Wahrzeichen der Stadt ist der Lindwurm-Brunnen von 1593 — eine mythologische Drachenfigur, die der Legende nach einst den Morast bewohnte, auf dem Klagenfurt gebaut wurde. Der nahe Wörthersee mit seinem angenehm warmen Wasser (bis zu 28°C im Sommer) ist eines der beliebtesten Badegewässer Österreichs. Klagenfurt ist auch die Geburtsstadt der Schriftstellerin Ingeborg Bachmann und Ausrichter des renommierten Bachmann-Preises für deutschsprachige Literatur.</p>
+          <div class="sight-list">
+            <a class="sight-tag" href="https://de.wikipedia.org/wiki/Lindwurmbrunnen_(Klagenfurt)" target="_blank" rel="noopener">Lindwurm-Brunnen</a>
+            <a class="sight-tag" href="https://de.wikipedia.org/wiki/W%C3%B6rthersee" target="_blank" rel="noopener">Wörthersee</a>
+            <a class="sight-tag" href="https://de.wikipedia.org/wiki/Dom_zu_Klagenfurt" target="_blank" rel="noopener">Dom zu Klagenfurt</a>
+            <a class="sight-tag" href="https://de.wikipedia.org/wiki/Minimundus" target="_blank" rel="noopener">Minimundus</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="city-card">
+        <div class="city-card-bar"></div>
+        <div class="city-card-content">
+          <p class="city-number">06 / Vorarlberg</p>
+          <p class="city-name">Bregenz</p>
+          <p class="city-subtitle">Kultur am Bodensee</p>
+          <div class="city-facts">
+            <span class="fact-item">🏙️ ~30.000 Einwohner</span>
+            <span class="fact-item">📐 36 km²</span>
+            <span class="fact-item">🎓 Röm. Gründung ~15 v. Chr.</span>
+            <span class="fact-item">🎭 Weltgrößte Seebühne</span>
+          </div>
+          <p class="city-text">Bregenz ist das kleinste aller österreichischen Landeshauptstädte — und eines der malerischsten. Am Ostufer des Bodensees gelegen, wo drei Länder (Österreich, Deutschland, Schweiz) zusammentreffen, vereint die Stadt keltisch-römische Geschichte mit moderner Hochkultur. Der Bodensee, der drittgrößte Süßwassersee Mitteleuropas, prägt das Stadtbild und Klima Bregenz' auf einzigartige Weise.</p>
+          <p class="city-text" style="margin-top:0.8rem;">Die Bregenzer Festspiele, jährlich im Juli und August veranstaltet, locken rund 200.000 Besucher in die Stadt — eine erstaunliche Zahl für eine so kleine Landeshauptstadt. Die spektakuläre Seebühne, auf der Opernproduktionen auf dem Wasser stattfinden, gilt als größte Freilichtbühne der Welt und wurde sogar als Kulisse eines James-Bond-Films genutzt. Die mittelalterliche Oberstadt mit dem Martinsturm, dem ältesten Turm nördlich der Alpen mit seinem barocken Zwiebelhelm, thront als stilles Gegenstück zum modernen Festspielbetrieb über dem See.</p>
+          <div class="sight-list">
+            <a class="sight-tag" href="https://de.wikipedia.org/wiki/Bregenzer_Festspiele" target="_blank" rel="noopener">Bregenzer Festspiele</a>
+            <a class="sight-tag" href="https://de.wikipedia.org/wiki/Seeb%C3%BChne_Bregenz" target="_blank" rel="noopener">Seebühne</a>
+            <a class="sight-tag" href="https://de.wikipedia.org/wiki/Martinsturm_(Bregenz)" target="_blank" rel="noopener">Martinsturm</a>
+            <a class="sight-tag" href="https://de.wikipedia.org/wiki/Bodensee" target="_blank" rel="noopener">Bodensee</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="city-card">
+        <div class="city-card-bar"></div>
+        <div class="city-card-content">
+          <p class="city-number">07 / Oberösterreich</p>
+          <p class="city-name">Linz</p>
+          <p class="city-subtitle">Kulturhauptstadt im Wandel</p>
+          <div class="city-facts">
+            <span class="fact-item">🏙️ ~210.000 Einwohner</span>
+            <span class="fact-item">📐 96 km²</span>
+            <span class="fact-item">🎓 Röm. Gründung ~50 v. Chr.</span>
+            <span class="fact-item">🎨 Kulturhauptstadt 2009</span>
+          </div>
+          <p class="city-text">Linz hat eine der bemerkenswertesten Stadtentwicklungen Österreichs hinter sich: Der Wandel von der Schwer­industrie­stadt zur pulsierenden Kulturmetropole ist vollzogen. Als Europäische Kulturhauptstadt 2009 hat Linz internationale Aufmerksamkeit gewonnen — und seither nicht mehr losgelassen. An der Donau gelegen, war die Stadt in der Römerzeit als „Lentia" ein wichtiger Grenzposten des Imperiums.</p>
+          <p class="city-text" style="margin-top:0.8rem;">Das Ars Electronica Center, Museum und Labor für digitale Kunst und Technologie in einem, gilt weltweit als Pionier in seinem Bereich und beherbergt das einzige „Museum of the Future" der Welt. Das Lentos Kunstmuseum mit seiner leuchtenden Glasfassade setzt direkt am Donauufer ein architektonisches Ausrufezeichen. Anton Bruckner, einer der bedeutendsten Komponisten der Spätromantik, wurde in der Nähe von Linz geboren und wirkte lange als Organist am Linzer Dom — die Anton-Bruckner-Privatuniversität trägt bis heute seinen Namen.</p>
+          <div class="sight-list">
+            <a class="sight-tag" href="https://de.wikipedia.org/wiki/Ars_Electronica_Center" target="_blank" rel="noopener">Ars Electronica Center</a>
+            <a class="sight-tag" href="https://de.wikipedia.org/wiki/Lentos_Kunstmuseum_Linz" target="_blank" rel="noopener">Lentos Kunstmuseum</a>
+            <a class="sight-tag" href="https://de.wikipedia.org/wiki/P%C3%B6stlingberg" target="_blank" rel="noopener">Pöstlingberg</a>
+            <a class="sight-tag" href="https://de.wikipedia.org/wiki/Alter_Dom_(Linz)" target="_blank" rel="noopener">Alter Dom</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="city-card">
+        <div class="city-card-bar"></div>
+        <div class="city-card-content">
+          <p class="city-number">08 / Niederösterreich</p>
+          <p class="city-name">Sankt Pölten</p>
+          <p class="city-subtitle">Aufstrebende Landeshauptstadt</p>
+          <div class="city-facts">
+            <span class="fact-item">🏙️ ~57.000 Einwohner</span>
+            <span class="fact-item">📐 108 km²</span>
+            <span class="fact-item">🎓 Älteste Stadt Österreichs</span>
+            <span class="fact-item">🏛️ Landeshauptstadt seit 1986</span>
+          </div>
+          <p class="city-text">Sankt Pölten gilt als eine der ältesten Städte Österreichs — die römische Siedlung „Aelium Cetium" bestand bereits im 1. Jahrhundert n. Chr. Erst 1986 wurde sie offiziell zur Landeshauptstadt Niederösterreichs erklärt, nachdem Wien und Niederösterreich nach Jahrzehnten als getrennte Bundesländer formell getrennt wurden. Diese junge Hauptstadtrolle hat die Stadt sichtlich beflügelt.</p>
+          <p class="city-text" style="margin-top:0.8rem;">Das neue Regierungsviertel, Ende der 1990er Jahre nach Plänen führender österreichischer Architekten errichtet, hat St. Pölten eine moderne, selbstbewusste Silhouette verliehen. Das Festspielhaus Niederösterreich zählt zu den wichtigsten Konzert- und Theaterhäusern des Landes. Die barocke Innenstadt mit dem beeindruckenden Dom — dem größten Barockdom Österreichs — dem Rathausplatz und dem Institut der Englischen Fräulein bewahrt den historischen Charme und erinnert an eine lange, bewegte Stadtgeschichte.</p>
+          <div class="sight-list">
+            <a class="sight-tag" href="https://de.wikipedia.org/wiki/Dom_zu_Sankt_P%C3%B6lten" target="_blank" rel="noopener">Dom zu St. Pölten</a>
+            <a class="sight-tag" href="https://de.wikipedia.org/wiki/Landesmuseum_Nieder%C3%B6sterreich" target="_blank" rel="noopener">Landesmuseum NÖ</a>
+            <a class="sight-tag" href="https://de.wikipedia.org/wiki/Festspielhaus_St._P%C3%B6lten" target="_blank" rel="noopener">Festspielhaus</a>
+            <a class="sight-tag" href="https://de.wikipedia.org/wiki/Rathausplatz_(Sankt_P%C3%B6lten)" target="_blank" rel="noopener">Rathausplatz</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="city-card">
+        <div class="city-card-bar"></div>
+        <div class="city-card-content">
+          <p class="city-number">09 / Burgenland</p>
+          <p class="city-name">Eisenstadt</p>
+          <p class="city-subtitle">Haydn-Stadt am Weinberg</p>
+          <div class="city-facts">
+            <span class="fact-item">🏙️ ~15.000 Einwohner</span>
+            <span class="fact-item">📐 43 km²</span>
+            <span class="fact-item">🎓 Stadtrecht seit 1373</span>
+            <span class="fact-item">🎻 Joseph Haydns Wirkungsstätte</span>
+          </div>
+          <p class="city-text">Eisenstadt ist die kleinste aller österreichischen Landeshauptstädte — und eine der stillsten. Doch was ihr an Größe fehlt, macht sie durch Geschichte und Charakter mehr als wett. Das Burgenland, jüngste Bundesland Österreichs (erst 1921 dem Land beigetreten), spiegelt seine bewegte Geschichte zwischen Ungarn und Österreich auch in der Hauptstadt wider: Ungarisch und Kroatisch sind neben Deutsch offiziell anerkannte Sprachen der Region.</p>
+          <p class="city-text" style="margin-top:0.8rem;">Der Komponist Joseph Haydn verbrachte fast drei Jahrzehnte in Eisenstadt im Dienst der Fürstenfamilie Esterházy — die meisten seiner Sinfonien und Streichquartette entstanden hier. Das prächtige Schloss Esterházy, ein barocker Palastkomplex, beherbergt noch heute Konzerte in dem Saal, in dem Haydn selbst dirigierte. Der nahe Neusiedler See, ein flacher Steppensee und UNESCO-Weltnaturerbe, ist das größte Vogelschutzgebiet Mitteleuropas und Paradies für Wein, Radfahrer und Naturliebhaber gleichermaßen.</p>
+          <div class="sight-list">
+            <a class="sight-tag" href="https://de.wikipedia.org/wiki/Schloss_Esterh%C3%A1zy" target="_blank" rel="noopener">Schloss Esterházy</a>
+            <a class="sight-tag" href="https://de.wikipedia.org/wiki/Haydns_Geburtshaus" target="_blank" rel="noopener">Haydn-Geburtshaus</a>
+            <a class="sight-tag" href="https://de.wikipedia.org/wiki/Neusiedler_See" target="_blank" rel="noopener">Neusiedler See</a>
+            <a class="sight-tag" href="https://de.wikipedia.org/wiki/Bergkirche_(Eisenstadt)" target="_blank" rel="noopener">Bergkirche Eisenstadt</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <footer class="closing">
+    <span class="closing-eagle">🦅</span>
+    <h3>Ein Land für alle Sinne</h3>
+    <p>Österreich ist mehr als die Summe seiner Sehenswürdigkeiten. Es ist der Duft von Melange und frischem Kipferl am Morgen, das Echo von Mozartklängen in einer Barockkirche, der Anblick schneebedeckter Gipfel im Abendlicht. Ein Land, das man erlebt — immer wieder.</p>
+  </footer>
+
+</body>
+</html>
